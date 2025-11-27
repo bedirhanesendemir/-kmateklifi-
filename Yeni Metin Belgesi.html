@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Bir Şey Soracağım...</title>
+<style>
+    body {
+        text-align: center;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ffccd5, #ffe5ec);
+        height: 100vh;
+        overflow: hidden;
+    }
+    #question {
+        font-size: 32px;
+        font-weight: bold;
+        margin-top: 70px;
+        color: #d6336c;
+    }
+    button {
+        font-size: 22px;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+    #yes {
+        background: #ff4d6d;
+        color: white;
+        position: absolute;
+        left: 40%;
+        top: 55%;
+        box-shadow: 0 0 12px rgba(0,0,0,0.2);
+    }
+    #no {
+        background: #6c757d;
+        color: white;
+        position: absolute;
+        left: 55%;
+        top: 55%;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+</style>
+</head>
+<body>
+
+<div id="question">Benimle çıkar mısın? 💖</div>
+
+<button id="yes">Evet</button>
+<button id="no">Hayır</button>
+
+<script>
+    let yesButton = document.getElementById("yes");
+    let noButton = document.getElementById("no");
+
+    let yesSize = 22;
+    let noSize = 22;
+
+    noButton.addEventListener("mouseover", () => {
+        // Hayır butonu kaçar
+        let x = Math.random() * (window.innerWidth - 100);
+        let y = Math.random() * (window.innerHeight - 120);
+
+        noButton.style.left = x + "px";
+        noButton.style.top = y + "px";
+
+        // Evet büyüsün
+        yesSize += 6;
+        yesButton.style.fontSize = yesSize + "px";
+
+        // Hayır küçülsün
+        if (noSize > 10) {
+            noSize -= 2;
+            noButton.style.fontSize = noSize + "px";
+        }
+    });
+
+    yesButton.addEventListener("click", () => {
+        // Yeni romantik modal
+        let msg = document.createElement("div");
+        msg.style.position = "fixed";
+        msg.style.top = "0";
+        msg.style.left = "0";
+        msg.style.width = "100%";
+        msg.style.height = "100%";
+        msg.style.background = "rgba(0,0,0,0.6)";
+        msg.style.display = "flex";
+        msg.style.justifyContent = "center";
+        msg.style.alignItems = "center";
+        msg.style.color = "white";
+        msg.style.fontSize = "30px";
+        msg.style.fontFamily = "Arial";
+        msg.innerHTML = "Seni Seviyorum Güzelim ❤️";
+
+        document.body.appendChild(msg);
+    });
+</script>
+
+</body>
+</html>
